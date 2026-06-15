@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ningaraju S — SOC Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f7f5;
+    --light-gray: #f0eeea;
+    --mid-gray: #d4d0c8;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --accent: #1a3a5c;
+    --accent-mid: #2b5f8e;
+    --accent-light: #e8f0f8;
+    --gold: #c8960c;
+    --gold-light: #fdf6e3;
+    --green: #1a5c3a;
+    --green-light: #e8f5ee;
+    --border: #e0ddd5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 5% 60px;
+    gap: 4rem;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent-light) 0%, var(--light-gray) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 2px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    margin: 1.2rem 0 2rem;
+    max-width: 460px;
+    line-height: 1.7;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+  .badge {
+    background: var(--accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+  .badge.gold { background: var(--gold); }
+  .badge.outline {
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,58,92,0.25); }
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn-secondary:hover { background: var(--accent); color: white; }
+  .btn-whatsapp {
+    background: #25D366;
+    color: white;
+  }
+  .btn-whatsapp:hover { background: #1da851; transform: translateY(-1px); }
+
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .hero-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  .avatar-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 1.2rem;
+  }
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .hero-card p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+  .stat-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .stat-item { flex: 1; background: var(--off-white); border-radius: 10px; padding: 0.8rem; text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.68rem; color: var(--text-light); margin-top: 2px; }
+  .status-dot {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; color: var(--green);
+    font-weight: 600;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before { content:''; display:block; width:20px; height:2px; background:var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+    color: var(--text-dark);
+  }
+  .section-desc { font-size: 1rem; color: var(--text-mid); max-width: 560px; line-height: 1.75; margin-bottom: 3rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; font-size: 0.97rem; }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: white;
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--border);
+    font-size: 0.87rem;
+    font-weight: 500;
+  }
+  .cert-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  /* ── SKILLS ── */
+  #skills { background: white; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card {
+    background: var(--off-white);
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .skill-card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .skill-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    color: var(--text-mid);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--off-white); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--mid-gray));
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    border: 1px solid var(--border);
+  }
+  .timeline-meta {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap; gap: 0.4rem;
+  }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+  .timeline-date { font-size: 0.75rem; font-weight: 600; color: var(--gold); background: var(--gold-light); padding: 3px 10px; border-radius: 100px; }
+  .timeline-company { font-size: 0.84rem; color: var(--text-light); margin-bottom: 0.8rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.88rem; color: var(--text-mid);
+    padding: 0.35rem 0 0.35rem 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .timeline-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* ── PROJECTS ── */
+  #projects { background: white; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.25s;
+    background: var(--off-white);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .project-header {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-mid) 100%);
+    padding: 1.4rem 1.6rem;
+    color: white;
+  }
+  .project-header h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .project-tech { font-size: 0.72rem; opacity: 0.8; }
+  .project-body { padding: 1.4rem 1.6rem; }
+  .project-body p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 0.8rem; }
+  .project-metric {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── RESUME ── */
+  #resume { background: var(--accent); }
+  #resume .section-label { color: rgba(255,255,255,0.6); }
+  #resume .section-label::before { background: rgba(255,255,255,0.6); }
+  #resume .section-title { color: white; }
+  #resume .section-desc { color: rgba(255,255,255,0.7); }
+  .resume-container {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    height: 700px;
+  }
+  .resume-container iframe { width: 100%; height: 100%; border: none; }
+  .resume-actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-card {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: white;
+    border-radius: 14px;
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-bottom: 1rem;
+  }
+  .contact-card:hover { transform: translateX(4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--accent); }
+  .contact-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .contact-icon.phone { background: #e8f5ee; }
+  .contact-icon.email { background: #e8f0f8; }
+  .contact-icon.linkedin { background: #e8f0f8; }
+  .contact-icon.whatsapp { background: #e8fef0; }
+  .contact-info h4 { font-size: 0.82rem; font-weight: 700; color: var(--text-dark); }
+  .contact-info p { font-size: 0.82rem; color: var(--text-light); }
+  .contact-form { background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border); }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 0.4rem; letter-spacing: 0.03em; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--off-white);
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.8rem;
+  }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero::before { display: none; }
+    .hero-text { order: 2; }
+    .hero-visual { order: 1; }
+    .hero-badges, .hero-ctas { justify-content: center; }
+    .hero-subtitle { margin: 1.2rem auto 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Ningaraju S.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text fade-in">
+    <div class="hero-eyebrow">SOC Analyst · Cybersecurity</div>
+    <h1>Ningaraju <span>S</span></h1>
+    <h1 style="font-size:clamp(1.4rem,2.5vw,2rem); font-weight:400; color:var(--text-mid); margin-top:0.4rem;">Junior SOC Analyst</h1>
+    <p class="hero-subtitle">Hands-on experience in SIEM operations, threat detection, and incident response. Specialized in Wazuh, ELK Stack &amp; SOC automation pipelines.</p>
+    <div class="hero-badges">
+      <span class="badge">Wazuh · ELK Stack</span>
+      <span class="badge gold">Fortinet Certified</span>
+      <span class="badge outline">Open to Relocation</span>
+      <span class="badge outline">Remote / Hybrid</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#resume" class="btn btn-primary">📄 View Resume</a>
+      <a href="https://www.linkedin.com/in/ningaraju-s" target="_blank" class="btn btn-secondary">LinkedIn</a>
+      <a href="https://wa.me/919487828253" target="_blank" class="btn btn-whatsapp">💬 WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="hero-card">
+      <div class="avatar-ring">NS</div>
+      <h3>Ningaraju S</h3>
+      <p>M.Sc. Cyber Security · Bharathiar University<br>Coimbatore, Tamil Nadu · India</p>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">True Positive Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">45%</div>
+          <div class="stat-label">False Positive Reduction</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Alert Types Triaged</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">&lt;2m</div>
+          <div class="stat-label">Avg MTTD</div>
+        </div>
+      </div>
+      <div class="status-dot">
+        <span class="dot"></span>
+        Available for L1 SOC Roles
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm a Junior SOC Analyst with a strong foundation in SIEM operations, threat detection, and incident response, built through hands-on internship experience and intensive lab projects. I completed my M.Sc. in Cyber Security from Bharathiar University, Coimbatore.</p>
+      <p>During my internship at SkyLena Info Technology, I actively monitored SIEM dashboards using Wazuh and ELK Stack, triaged security alerts, analysed phishing email samples, and reviewed firewall logs to detect anomalous traffic behaviours.</p>
+      <p>My signature project — a Human-in-the-Loop SOC Automation pipeline using n8n, Wazuh, and Docker — achieved a 45% reduction in false-positive remediation actions while maintaining mandatory analyst oversight at every critical checkpoint.</p>
+      <p>I am open to relocation and remote/hybrid opportunities across India, seeking a L1 SOC Analyst role where I can contribute to 24/7 threat monitoring and incident handling.</p>
+    </div>
+    <div>
+      <p style="font-size:0.88rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-light);margin-bottom:1rem;">Certifications</p>
+      <ul class="cert-list">
+        <li class="cert-item"><span class="cert-icon">🏅</span> Cyber Security – SOC Analyst Program · JVN Academy (ID: JVN20266678)</li>
+        <li class="cert-item"><span class="cert-icon">🔒</span> Fortinet Certified Associate (FCA) – Cybersecurity</li>
+        <li class="cert-item"><span class="cert-icon">🔒</span> Fortinet Certified Fundamentals – Cybersecurity</li>
+        <li class="cert-item"><span class="cert-icon">🌐</span> Cisco Ethical Hacking · Cisco Networking Academy</li>
+      </ul>
+      <p style="font-size:0.88rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-light);margin:1.5rem 0 1rem;">Education</p>
+      <ul class="cert-list">
+        <li class="cert-item"><span class="cert-icon">🎓</span> M.Sc. Cyber Security · Bharathiar University (2024–2026)</li>
+        <li class="cert-item"><span class="cert-icon">🎓</span> B.Tech Information Technology · JKK Munirajah College (2019–2023)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-desc">Proficient across the full spectrum of SOC operations — from SIEM monitoring and alert triage to automation and forensic analysis.</p>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <h4>SIEM & Log Management</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Wazuh</span>
+        <span class="skill-tag">ELK Stack</span>
+        <span class="skill-tag">Splunk</span>
+        <span class="skill-tag">IBM QRadar</span>
+        <span class="skill-tag">Elasticsearch</span>
+        <span class="skill-tag">Kibana</span>
+        <span class="skill-tag">Logstash</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔍</div>
+      <h4>Threat Detection</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Alert Triage</span>
+        <span class="skill-tag">Log Correlation</span>
+        <span class="skill-tag">IOC Identification</span>
+        <span class="skill-tag">False Positive Analysis</span>
+        <span class="skill-tag">Security Monitoring</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🚨</div>
+      <h4>Incident Response</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">NIST IR Framework</span>
+        <span class="skill-tag">SOC Workflow</span>
+        <span class="skill-tag">Ticketing Systems</span>
+        <span class="skill-tag">Escalation</span>
+        <span class="skill-tag">RCA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <h4>SOAR & Automation</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">n8n</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Automated Playbooks</span>
+        <span class="skill-tag">SOAR Fundamentals</span>
+        <span class="skill-tag">Approval Gates</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <h4>Network & Packet Analysis</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Wireshark</span>
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">DNS</span>
+        <span class="skill-tag">Network Forensics</span>
+        <span class="skill-tag">Packet Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛡️</div>
+      <h4>Frameworks & Tools</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">MITRE ATT&CK</span>
+        <span class="skill-tag">NIST</span>
+        <span class="skill-tag">OSINT</span>
+        <span class="skill-tag">Nmap</span>
+        <span class="skill-tag">Hydra</span>
+        <span class="skill-tag">Phishing Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">Experience & Training</h2>
+  <p class="section-desc">Practical, hands-on security operations experience built through internships and structured training programs.</p>
+  <div class="timeline fade-in">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">Cyber Security Intern</div>
+          <span class="timeline-date">Jan 2025 – Apr 2025</span>
+        </div>
+        <div class="timeline-company">SkyLena Info Technology Pvt. Ltd. · Coimbatore</div>
+        <ul class="timeline-bullets">
+          <li>Monitored SIEM dashboards using Wazuh and ELK Stack; triaged security alerts and escalated confirmed incidents following SOC workflow procedures.</li>
+          <li>Analysed phishing email samples, examined email headers, and identified phishing IOCs including spoofed senders and malicious links.</li>
+          <li>Reviewed firewall and system logs to detect anomalous traffic behaviour; applied CVSS/CVE scoring to prioritise vulnerability remediation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-meta">
+          <div class="timeline-role">SOC Analyst Program</div>
+          <span class="timeline-date">Nov 2025 – May 2026</span>
+        </div>
+        <div class="timeline-company">JVN Academy · ID: JVN20266678</div>
+        <ul class="timeline-bullets">
+          <li>6-month intensive programme covering SIEM operations, threat detection, incident response, phishing analysis, vulnerability management, SOAR basics, and SOC workflows.</li>
+          <li>Hands-on practice with Wazuh, ELK Stack, SOAR fundamentals, and security incident ticketing systems.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Key Projects</h2>
+  <p class="section-desc">Real-world SOC lab environments and automation pipelines demonstrating measurable security outcomes.</p>
+  <div class="projects-grid fade-in">
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Human-in-the-Loop SOC Automation</h3>
+        <div class="project-tech">n8n · Wazuh · Docker · 2026</div>
+      </div>
+      <div class="project-body">
+        <p>Built an automated SOC pipeline using n8n, Wazuh, and Docker with mandatory analyst validation checkpoints before any remediation action — ensuring zero unchecked automated responses.</p>
+        <p>Improved triage efficiency across 30+ alert types with compliance-ready automation; integrated approval gates to ensure human oversight on all critical decisions.</p>
+        <span class="project-metric">↓ 45% False-Positive Actions</span>
+        <span class="project-metric">30+ Alert Types</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Wazuh SOC Lab — Incident Detection & Triage</h3>
+        <div class="project-tech">Wazuh SIEM · MITRE ATT&CK · 2025</div>
+      </div>
+      <div class="project-body">
+        <p>Triaged 40+ simulated alert types achieving 90%+ true positive accuracy; reduced Mean Time to Detect (MTTD) from ~8 minutes to under 2 minutes through SIEM tuning.</p>
+        <p>Automated triage of 30+ alert categories (60% time reduction); created 5+ custom MITRE ATT&CK detection rules (T1110 – Brute Force, T1068 – Privilege Escalation).</p>
+        <span class="project-metric">90%+ True Positive Rate</span>
+        <span class="project-metric">↓ 75% MTTD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>SSH Brute-Force Detection</h3>
+        <div class="project-tech">Kali Linux · Hydra · Wireshark · 2025</div>
+      </div>
+      <div class="project-body">
+        <p>Simulated SSH brute-force attack via Hydra; captured and analysed 1,000+ network packets in Wireshark; achieved sub-60-second detection latency through SIEM rule tuning.</p>
+        <p>Conducted network forensics and packet-level investigation; mapped all findings to MITRE ATT&CK T1110 and documented in a structured threat intelligence report.</p>
+        <span class="project-metric">&lt;60s Detection Latency</span>
+        <span class="project-metric">1,000+ Packets Analysed</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Attack Simulation & Network Traffic Analysis</h3>
+        <div class="project-tech">Wireshark · MITRE ATT&CK · 2025</div>
+      </div>
+      <div class="project-body">
+        <p>Simulated DoS and authentication attacks in a controlled lab environment; identified and documented IOCs and attack signatures using Wireshark packet analysis.</p>
+        <p>Correlated findings with MITRE ATT&CK techniques; produced detailed threat reports mapping observed behaviours to known adversarial tactics and procedures.</p>
+        <span class="project-metric">DoS & Auth Attacks</span>
+        <span class="project-metric">MITRE Mapped</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-label">Document</div>
+  <h2 class="section-title">My Resume</h2>
+  <p class="section-desc">View or download my full resume below. All experience, certifications, and project details are included.</p>
+  <div class="resume-container fade-in">
+    <iframe src="Ningaraju_SOC_Resume.pdf#toolbar=1&navpanes=0&scrollbar=1" title="Ningaraju S — Resume"></iframe>
+  </div>
+  <div class="resume-actions">
+    <a href="Ningaraju_SOC_Resume.pdf" download="Ningaraju_SOC_Resume.pdf" class="btn btn-primary">⬇️ Download Resume (PDF)</a>
+    <a href="Ningaraju_SOC_Resume.pdf" target="_blank" class="btn btn-secondary" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.4);color:white;">🔗 Open in New Tab</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact Me</h2>
+  <p class="section-desc">Ready to contribute to your SOC team. Reach out through any channel below.</p>
+  <div class="contact-grid fade-in">
+    <div>
+      <a href="tel:+919487828253" class="contact-card">
+        <div class="contact-icon phone">📞</div>
+        <div class="contact-info">
+          <h4>Phone</h4>
+          <p>+91 94878 28253</p>
+        </div>
+      </a>
+      <a href="mailto:ningarajus2002@gmail.com" class="contact-card">
+        <div class="contact-icon email">✉️</div>
+        <div class="contact-info">
+          <h4>Email</h4>
+          <p>ningarajus2002@gmail.com</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/ningaraju-s" target="_blank" class="contact-card">
+        <div class="contact-icon linkedin">💼</div>
+        <div class="contact-info">
+          <h4>LinkedIn</h4>
+          <p>linkedin.com/in/ningaraju-s</p>
+        </div>
+      </a>
+      <a href="https://wa.me/919487828253" target="_blank" class="contact-card">
+        <div class="contact-icon whatsapp">💬</div>
+        <div class="contact-info">
+          <h4>WhatsApp</h4>
+          <p>Message me directly</p>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <form onsubmit="handleForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Recruiter / HR Name" required>
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Company / Organisation">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Opportunity details, role, location..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Ningaraju S · Junior SOC Analyst · Coimbatore, India · <a href="mailto:ningarajus2002@gmail.com">ningarajus2002@gmail.com</a></p>
+</footer>
+
+<script>
+  // Intersection observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form handler
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = '✅ Message Ready!';
+    btn.style.background = '#22c55e';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+    // Opens mailto as a convenience
+    const name = e.target.querySelector('input[type=text]').value;
+    const email = e.target.querySelector('input[type=email]').value;
+    const msg = e.target.querySelector('textarea').value;
+    window.location.href = `mailto:ningarajus2002@gmail.com?subject=SOC Role Opportunity from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + '\nEmail: ' + email)}`;
+  }
+</script>
+</body>
+</html>
